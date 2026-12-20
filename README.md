@@ -4,8 +4,6 @@
 
 ECHOES transforms scattered project notes, meeting records, memos, and conversation exports (`.txt`, `.pdf`, `.docx`) into connected events, chronological timelines, interactive knowledge graphs, missing-context findings, and evidence-grounded narratives powered by the **Fireworks AI / Nexus-compatible API**.
 
----
-
 ## Key Capabilities
 
 1. **Memory Vault** — Drag-and-drop upload for `TXT`, `PDF`, and `DOCX` files (plus `MD`, `CSV`, `JSON`, and direct text paste), real server-side text extraction, file management, and entity inspection.
@@ -14,8 +12,6 @@ ECHOES transforms scattered project notes, meeting records, memos, and conversat
 4. **The Missing Chapter** — Detects contradictions, missing explanations, unresolved decisions, and timeline gaps while clearly separating **Confirmed facts** from **Possible interpretations**.
 5. **Reconstructed Story** — Generates an editorial narrative covering the original idea, key developments, warnings, direction shifts, documented outcome, and unanswered questions, with one-click Markdown export.
 6. **Optional Fictional Demo (`Project Aurora`)** — Four clearly labeled fictional records illustrating an unattributed recommendation-engine pivot, ready to inspect or run through your live Fireworks Nexus endpoint.
-
----
 
 ## Architecture
 
@@ -26,15 +22,11 @@ ECHOES transforms scattered project notes, meeting records, memos, and conversat
 
 > Note: API credentials stay strictly on the server inside `process.env` and are never exposed to client code or logs.
 
----
-
 ## Prerequisites
 
 - **Node.js** `v20+` (`v22.18+` recommended if running `npm run start` directly with `node server.ts`)
 - **npm**
 - A **Fireworks AI / Nexus** API key
-
----
 
 ## Setup Instructions
 
@@ -94,8 +86,6 @@ $env:NODE_ENV="production"; npm run start
 npm run lint
 ```
 
----
-
 ## Backend API Endpoints
 
 | Endpoint | Method | Purpose |
@@ -111,16 +101,12 @@ npm run lint
 | `/api/analyze/story` | `POST` | Generates evidence-grounded reconstructed narrative |
 | `/api/analyze/full` | `POST` | Runs the complete multi-stage Fireworks Nexus pipeline and returns real token usage & latency |
 
----
-
 ## Verifying Fireworks Nexus Usage
 
 1. Configure `FIREWORKS_API_KEY` (and optional `FIREWORKS_BASE_URL` / `FIREWORKS_MODEL`) in your server environment.
 2. Upload your documents (or load **Project Aurora Demo**) and click **Analyze via Nexus**.
 3. Once finished, check the **Overview → Fireworks Nexus Backend** card for the real model name, prompt tokens, completion tokens, call count, and latency returned by the API.
 4. Cross-check the same model and token activity inside your Fireworks / Nexus Usage & Savings dashboard. Never include API keys in screenshots or commits.
-
----
 
 ## Error Handling Guarantees
 
