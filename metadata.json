@@ -1,0 +1,6 @@
+{
+  "name": "ECHOES — AI Memory Archaeology Engine",
+  "description": "Reconstruct the hidden history behind scattered notes, meetings, and records into connected events, chronological timelines, missing context, and evidence-backed stories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

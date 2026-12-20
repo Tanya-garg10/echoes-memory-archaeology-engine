@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-obsidian: #09090f;
+  --color-surface: #111119;
+  --color-surface-raised: #171722;
+}
+
+@layer base {
+  html {
+    background-color: #09090f;
+    color: #f1f1f6;
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+  }
+
+  body {
+    background-color: #09090f;
+    color: #f1f1f6;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.echoes-backdrop {
+  background-color: #09090f;
+  background-image:
+    radial-gradient(ellipse 65% 38% at 50% -12%, rgba(124, 58, 237, 0.16), transparent 72%),
+    radial-gradient(ellipse 42% 30% at 88% 14%, rgba(34, 211, 238, 0.055), transparent 70%),
+    radial-gradient(ellipse 45% 28% at 8% 35%, rgba(139, 92, 246, 0.055), transparent 72%);
+}
+
+.echoes-glass {
+  background: rgba(16, 16, 24, 0.68);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+}
+
+.echoes-hero-card {
+  background: linear-gradient(135deg, rgba(22, 20, 34, 0.92) 0%, rgba(13, 13, 21, 0.96) 65%, rgba(12, 18, 26, 0.94) 100%);
+  border: 1px solid rgba(167, 139, 250, 0.18);
+  box-shadow: 0 24px 60px -28px rgba(109, 40, 217, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+@keyframes echoesPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.echoes-page-enter {
+  animation: echoesPageEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.38);
+}
+
+/* React Flow dark theme overrides */
+.react-flow__attribution {
+  display: none !important;
+}
+.react-flow__controls {
+  background: #12121b !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5) !important;
+}
+.react-flow__controls-button {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  color: #b4b4c4 !important;
+  fill: #b4b4c4 !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+.react-flow__controls-button:hover {
+  background: rgba(139, 92, 246, 0.18) !important;
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+.react-flow__minimap {
+  background: rgba(12, 12, 18, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 10px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .echoes-page-enter {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
